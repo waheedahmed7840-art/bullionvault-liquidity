@@ -1,0 +1,95 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gold Liquidity Dashboard</title>
+<style>
+body {
+ background:#101722;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:16px;
+}
+h1 {color:#e8c36a;font-size:25px;}
+.card {
+ background:#1c2838;
+ padding:18px;
+ margin:12px 0;
+ border-radius:14px;
+}
+.warning {color:#ffcf66;}
+.buy {color:#38df91;}
+.sell {color:#ff6666;}
+button {
+ background:#e8c36a;
+ color:black;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ width:100%;
+ font-size:17px;
+}
+</style>
+</head>
+<body>
+
+<h1>Gold Liquidity Dashboard</h1>
+<p>BullionVault Market Monitor</p>
+<p class="warning">DEMO MODE — Not live market data</p>
+
+<div class="card">
+<h2>GBP — London</h2>
+<p>Sample price: £91,600/kg</p>
+<p class="buy">Buy liquidity: 2.800 kg</p>
+<p class="sell">Sell liquidity: 1.600 kg</p>
+</div>
+
+<div class="card">
+<h2>USD — London</h2>
+<p>Sample price: $114,500/kg</p>
+<p class="buy">Buy liquidity: 2.240 kg</p>
+<p class="sell">Sell liquidity: 1.900 kg</p>
+</div>
+
+<div class="card">
+<h2>EUR — London</h2>
+<p>Sample price: €109,920/kg</p>
+<p class="buy">Buy liquidity: 1.820 kg</p>
+<p class="sell">Sell liquidity: 1.400 kg</p>
+</div>
+
+<div class="card">
+<h2>Entry Signal</h2>
+<h2 id="signal" class="warning">WAIT</h2>
+<p id="reason">Live market confirmation required.</p>
+</div>
+
+<div class="card">
+<h2>Market Confirmation</h2>
+<p>Live connection: Not connected</p>
+<p>Bullish reversal: Unverified</p>
+<p>Entry price: Pending live data</p>
+<p>Selling target: Pending live data</p>
+</div>
+
+<button onclick="analyse()">Analyse Demo Liquidity</button>
+
+<script>
+function analyse(){
+ const buy = 2.800 + 2.240 + 1.820;
+ const sell = 1.600 + 1.900 + 1.400;
+ const ratio = buy / sell;
+ document.getElementById("signal").innerText =
+ ratio > 1.3 ? "DEMO BUY WATCH" : "DEMO WAIT";
+ document.getElementById("reason").innerText =
+ "Sample liquidity ratio: " + ratio.toFixed(2) +
+ ". Not a live trading signal.";
+}
+</script>
+
+<p>No leverage. No CFDs. No short selling.</p>
+<p>Read-only dashboard. No automatic trades.</p>
+
+</body>
+</html>
